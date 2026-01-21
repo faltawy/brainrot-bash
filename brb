@@ -1,0 +1,154 @@
+#!/usr/bin/env bash
+#
+# Brain Rot Bash (brb) - A meme/Gen-Z slang Bash transpiler
+# Educational tool for learning shell scripting
+#
+
+set -euo pipefail
+
+VERSION="1.0.0"
+
+# Display help with keyword reference
+show_help() {
+    cat << 'EOF'
+Brain Rot Bash (brb) - Gen-Z/meme slang Bash transpiler
+
+USAGE:
+    brb [OPTIONS] [FILE]
+    command | brb
+
+OPTIONS:
+    -t, --translate    Output translated Bash instead of running
+    -h, --help         Show this help message
+    -v, --version      Show version
+
+KEYWORD REFERENCE:
+    ┌─────────────┬──────────┬────────────┐
+    │ Brainrot    │ Bash     │ Category   │
+    ├─────────────┼──────────┼────────────┤
+    │ yapping     │ echo     │ I/O        │
+    │ rizz        │ read     │ I/O        │
+    │ edgy        │ if       │ Control    │
+    │ amogus      │ else     │ Control    │
+    │ ohio        │ case     │ Control    │
+    │ flex        │ for      │ Loops      │
+    │ goon        │ while    │ Loops      │
+    │ skibidi     │ function │ Functions  │
+    │ bussin      │ return   │ Flow       │
+    │ bruh        │ break    │ Flow       │
+    │ grind       │ continue │ Flow       │
+    │ nocap       │ true     │ Boolean    │
+    │ cap         │ false    │ Boolean    │
+    │ slay        │ &&       │ Operators  │
+    │ flop        │ ||       │ Operators  │
+    │ vibe        │ |        │ Operators  │
+    │ yeet        │ >        │ Redirect   │
+    │ slurp       │ <        │ Redirect   │
+    │ sus         │ test     │ Test       │
+    └─────────────┴──────────┴────────────┘
+
+EXAMPLES:
+    brb script.brb              Run a brainrot script
+    brb --translate script.brb  See the translated Bash
+    echo 'yapping "hello"' | brb  Pipe brainrot code
+
+NOTE:
+    Keywords in strings/comments will also transform.
+    This is a known limitation that teaches why real parsers need lexers!
+
+EOF
+}
+
+# Show version
+show_version() {
+    echo "brb version $VERSION"
+}
+
+# Translate brainrot to bash
+# Uses word-boundary matching to avoid partial replacements
+# Note: BSD sed (macOS) uses [[:<:]] and [[:>:]] for word boundaries
+translate() {
+    sed -E \
+        -e 's/[[:<:]]yapping[[:>:]]/echo/g' \
+        -e 's/[[:<:]]rizz[[:>:]]/read/g' \
+        -e 's/[[:<:]]edgy[[:>:]]/if/g' \
+        -e 's/[[:<:]]amogus[[:>:]]/else/g' \
+        -e 's/[[:<:]]ohio[[:>:]]/case/g' \
+        -e 's/[[:<:]]flex[[:>:]]/for/g' \
+        -e 's/[[:<:]]goon[[:>:]]/while/g' \
+        -e 's/[[:<:]]skibidi[[:>:]]/function/g' \
+        -e 's/[[:<:]]bussin[[:>:]]/return/g' \
+        -e 's/[[:<:]]bruh[[:>:]]/break/g' \
+        -e 's/[[:<:]]grind[[:>:]]/continue/g' \
+        -e 's/[[:<:]]nocap[[:>:]]/true/g' \
+        -e 's/[[:<:]]cap[[:>:]]/false/g' \
+        -e 's/[[:<:]]slay[[:>:]]/\&\&/g' \
+        -e 's/[[:<:]]flop[[:>:]]/||/g' \
+        -e 's/[[:<:]]vibe[[:>:]]/|/g' \
+        -e 's/[[:<:]]yeet[[:>:]]/>/g' \
+        -e 's/[[:<:]]slurp[[:>:]]/</g' \
+        -e 's/[[:<:]]sus[[:>:]]/test/g'
+}
+
+# Main entry point
+main() {
+    local translate_only=false
+    local input_file=""
+
+    # Parse arguments
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            -h|--help)
+                show_help
+                exit 0
+                ;;
+            -v|--version)
+                show_version
+                exit 0
+                ;;
+            -t|--translate)
+                translate_only=true
+                shift
+                ;;
+            -*)
+                echo "Error: Unknown option: $1" >&2
+                echo "Use --help for usage information" >&2
+                exit 1
+                ;;
+            *)
+                input_file="$1"
+                shift
+                ;;
+        esac
+    done
+
+    # Get input (from file or stdin)
+    local brainrot_code
+    if [[ -n "$input_file" ]]; then
+        if [[ ! -f "$input_file" ]]; then
+            echo "Error: File not found: $input_file" >&2
+            exit 1
+        fi
+        brainrot_code=$(cat "$input_file")
+    elif [[ ! -t 0 ]]; then
+        # Reading from stdin (pipe)
+        brainrot_code=$(cat)
+    else
+        echo "Error: No input provided" >&2
+        echo "Use --help for usage information" >&2
+        exit 1
+    fi
+
+    # Translate the code
+    local bash_code
+    bash_code=$(echo "$brainrot_code" | translate)
+
+    # Either output or execute
+    if [[ "$translate_only" == true ]]; then
+        echo "$bash_code"
+    else
+        bash -c "$bash_code"
+    fi
+}
+
+main "$@"
