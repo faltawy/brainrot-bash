@@ -1,0 +1,28 @@
+#!/usr/bin/env brb
+# Countdown timer - demonstrates while loops and arithmetic
+
+yapping "=== Countdown Timer ==="
+yapping "How many seconds to count down?"
+rizz -p "> " seconds
+
+edgy ! [[ "$seconds" =~ ^[0-9]+$ ]]; then
+    yapping "Bruh, that's not a valid number!"
+    exit 1
+fi
+
+yapping ""
+yapping "Starting countdown from $seconds..."
+yapping ""
+
+goon (( seconds > 0 )); do
+    edgy (( seconds <= 3 )); then
+        yapping "  $seconds... (it's getting real)"
+    amogus
+        yapping "  $seconds..."
+    fi
+    sleep 1
+    ((seconds--))
+done
+
+yapping ""
+yapping "🚀 TIME'S UP! Let's gooooo!"

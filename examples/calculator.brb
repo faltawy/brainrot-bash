@@ -1,0 +1,36 @@
+#!/usr/bin/env brb
+# Simple calculator - demonstrates case/ohio statements
+
+yapping "=== Brain Rot Calculator ==="
+yapping "Enter first number:"
+rizz a
+yapping "Enter operator (+, -, *, /):"
+rizz op
+yapping "Enter second number:"
+rizz b
+
+ohio "$op" in
+    +)
+        result=$((a + b))
+        yapping "$a + $b = $result"
+        ;;
+    -)
+        result=$((a - b))
+        yapping "$a - $b = $result"
+        ;;
+    \*)
+        result=$((a * b))
+        yapping "$a * $b = $result"
+        ;;
+    /)
+        edgy (( b == 0 )); then
+            yapping "Bruh, you can't divide by zero! That's mad sus."
+        amogus
+            result=$((a / b))
+            yapping "$a / $b = $result"
+        fi
+        ;;
+    *)
+        yapping "Unknown operator '$op' - that's not valid, no cap"
+        ;;
+esac

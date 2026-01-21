@@ -1,0 +1,42 @@
+#!/usr/bin/env brb
+# Pipe and redirect demo - shows vibe (|), yeet (>), slurp (<)
+
+yapping "=== Pipe and Redirect Demo ==="
+yapping ""
+
+# Using vibe (pipe) to chain commands
+yapping "1. Piping text through transformations:"
+yapping "   'hello world' | tr -> 'HELLO WORLD'"
+yapping "hello world" vibe tr '[:lower:]' '[:upper:]'
+yapping ""
+
+# Using yeet (>) to write to file
+yapping "2. Yeeting output to a file:"
+temp_file=$(mktemp)
+yapping "This text was yeeted to a file!" yeet "$temp_file"
+yapping "   Wrote to: $temp_file"
+yapping ""
+
+# Using slurp (<) to read from file
+yapping "3. Slurping content from that file:"
+yapping -n "   "
+cat slurp "$temp_file"
+yapping ""
+
+# Chained pipes
+yapping "4. Multiple pipes (the vibe chain):"
+yapping "   Generating numbers, sorting, taking top 3:"
+yapping -n "   "
+yapping -e "5\n2\n8\n1\n9\n3" vibe sort -n vibe tail -3 vibe tr '\n' ' '
+yapping ""
+yapping ""
+
+# Using slay (&&) and flop (||)
+yapping "5. Conditional execution:"
+yapping "   Testing if /tmp exists..."
+sus -d /tmp slay yapping "   /tmp exists! (slay)" flop yapping "   /tmp missing (flop)"
+yapping ""
+
+# Cleanup
+rm "$temp_file"
+yapping "Demo complete! You're now a pipe master, no cap."

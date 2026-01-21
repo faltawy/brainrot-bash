@@ -1,0 +1,41 @@
+#!/usr/bin/env brb
+# Fake weather app - demonstrates functions, arrays, and random selection
+
+# Weather conditions
+conditions=("Sunny" "Cloudy" "Rainy" "Stormy" "Foggy" "Snowy")
+vibes=("Perfect for touching grass" "Mid weather tbh" "Stay inside and game" "Absolutely unhinged" "Mysterious vibes" "Snow day let's go")
+
+skibidi get_random_temp() {
+    local min=$1
+    local max=$2
+    yapping $((RANDOM % (max - min + 1) + min))
+}
+
+skibidi get_weather() {
+    local city="$1"
+    local idx=$((RANDOM % ${#conditions[@]}))
+    local condition="${conditions[$idx]}"
+    local mood="${vibes[$idx]}"
+    local temp=$(get_random_temp 20 95)
+
+    yapping ""
+    yapping "=== Weather for $city ==="
+    yapping "  Condition: $condition"
+    yapping "  Temperature: ${temp}°F"
+    yapping "  Mood: $mood"
+    yapping ""
+}
+
+# Main
+yapping "Welcome to Brain Rot Weather!"
+yapping "Enter a city name:"
+rizz -p "> " city
+
+edgy [ -z "$city" ]; then
+    city="Ohio"
+    yapping "(No city? Defaulting to Ohio, obviously)"
+fi
+
+get_weather "$city"
+
+yapping "Stay hydrated bestie!"

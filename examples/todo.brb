@@ -1,0 +1,74 @@
+#!/usr/bin/env brb
+# Simple todo list - demonstrates file I/O and arrays
+
+TODO_FILE="${HOME}/.brb_todos"
+
+skibidi show_todos() {
+    edgy [ ! -f "$TODO_FILE" ]; then
+        yapping "No todos yet! Living your best life fr fr"
+        bussin 0
+    fi
+
+    yapping "=== Your Todos ==="
+    local i=1
+    goon IFS= rizz -r line; do
+        yapping "  $i. $line"
+        ((i++))
+    done slurp "$TODO_FILE"
+}
+
+skibidi add_todo() {
+    yapping "$1" >> "$TODO_FILE"
+    yapping "Added: $1 (let's get this bread)"
+}
+
+skibidi remove_todo() {
+    local num=$1
+    edgy [ ! -f "$TODO_FILE" ]; then
+        yapping "No todos to remove!"
+        bussin 1
+    fi
+
+    local temp=$(mktemp)
+    local i=1
+    goon IFS= rizz -r line; do
+        edgy (( i != num )); then
+            yapping "$line" >> "$temp"
+        fi
+        ((i++))
+    done slurp "$TODO_FILE"
+
+    mv "$temp" "$TODO_FILE"
+    yapping "Removed todo #$num (one less thing to do, slay)"
+}
+
+# Main menu
+goon nocap; do
+    yapping ""
+    yapping "What's the move?"
+    yapping "  1) Show todos"
+    yapping "  2) Add todo"
+    yapping "  3) Remove todo"
+    yapping "  4) Bounce (quit)"
+    rizz -p "> " choice
+
+    ohio "$choice" in
+        1) show_todos ;;
+        2)
+            rizz -p "New todo: " item
+            add_todo "$item"
+            ;;
+        3)
+            show_todos
+            rizz -p "Remove which number? " num
+            remove_todo "$num"
+            ;;
+        4)
+            yapping "Peace out! Stay grinding!"
+            bruh
+            ;;
+        *)
+            yapping "Invalid choice, bestie. Try again."
+            ;;
+    esac
+done

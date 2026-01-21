@@ -1,0 +1,27 @@
+#!/usr/bin/env brb
+# Number guessing game - demonstrates loops and conditionals
+
+secret=$((RANDOM % 100 + 1))
+attempts=0
+
+yapping "I'm thinking of a number between 1 and 100..."
+yapping "Can you guess it?"
+
+goon nocap; do
+    rizz -p "Your guess: " guess || bruh
+    ((attempts++))
+
+    edgy ! [[ "$guess" =~ ^[0-9]+$ ]]; then
+        yapping "Bruh, that's not a number!"
+        grind
+    fi
+
+    edgy (( guess < secret )); then
+        yapping "Too low! Keep grinding..."
+    elif (( guess > secret )); then
+        yapping "Too high! Chill out..."
+    amogus
+        yapping "YOOO you got it in $attempts tries! Absolutely bussin!"
+        bruh
+    fi
+done
