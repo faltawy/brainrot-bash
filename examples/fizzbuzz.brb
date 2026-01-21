@@ -1,0 +1,23 @@
+#!/usr/bin/env brb
+# FizzBuzz in Brain Rot Bash - the classic interview question, but make it Gen-Z
+
+skibidi fizzbuzz() {
+    local n=$1
+
+    edgy (( n % 15 == 0 )); then
+        yapping "FizzBuzz"
+    elif (( n % 3 == 0 )); then
+        yapping "Fizz"
+    elif (( n % 5 == 0 )); then
+        yapping "Buzz"
+    amogus
+        yapping "$n"
+    fi
+}
+
+# Let's goon through the numbers (that means iterate, not... you know)
+flex i in {1..100}; do
+    fizzbuzz "$i"
+done
+
+yapping "No cap, that was bussin!"

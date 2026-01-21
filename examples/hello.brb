@@ -1,0 +1,13 @@
+#!/usr/bin/env brb
+# A simple greeting script in Brain Rot Bash
+
+yapping "What's your name, bestie?"
+rizz -p "> " name
+
+edgy [ -z "$name" ]; then
+    yapping "No name? That's lowkey cap..."
+amogus
+    yapping "Yooo $name, you're absolutely slaying it! No cap!"
+fi
+
+yapping "Thanks for vibing with Brain Rot Bash!"
