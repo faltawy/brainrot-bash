@@ -128,14 +128,6 @@ yapping "I'm just yapping here"
 # Becomes: echo "I'm just echo here"
 ```
 
-This demonstrates why real programming language parsers need proper lexers to distinguish between code and string literals. Consider it a feature, not a bug!
-
-## Why?
-
-1. **Learning tool**: Makes bash syntax memorable through humor
-2. **Teaching moment**: The string transformation "bug" teaches lexer concepts
-3. **Fun**: Sometimes coding should just be fun
-
 ## Contributing
 
 Feel free to suggest new keywords! The best ones:
